@@ -57,7 +57,7 @@
 ## Download & Install
 
 ### Option 1: Install Ready-Made APK (Recommended)
-1. Download the latest **`CodexTV.apk`** from the [**GitHub Releases**](../../releases) page.
+1. **Direct Download:** [**Download CodexTV-v7.0.apk (`189 KB`)**](releases/CodexTV-v7.0.apk) (or via [**GitHub Releases**](https://github.com/asametgezici-stack/codex-tv-os/releases))
 2. Transfer & install on your Android TV / Mi Box via ADB, USB flash drive, or any file manager:
 
 ```powershell
@@ -65,7 +65,7 @@
 adb connect <TV_IP>:5555
 
 # Install APK
-adb install -r CodexTV.apk
+adb install -r CodexTV-v7.0.apk
 
 # Grant storage & accessibility helper permissions (optional, enables USB media scanning & remote touchpad/typing)
 adb shell pm grant com.custom.miboxlauncher android.permission.READ_EXTERNAL_STORAGE
@@ -92,6 +92,9 @@ No Gradle or heavy Android Studio project wrapper required — compiles cleanly 
 
 ### Commands
 ```powershell
+git clone https://github.com/asametgezici-stack/codex-tv-os.git
+cd codex-tv-os
+
 # Build signed APK only -> outputs to build\CodexTV.apk
 .\build.ps1 -NoInstall
 
@@ -132,7 +135,7 @@ Everything is implemented cleanly in **30 pure Java classes** (~189 KB APK) with
 - **Ana Ekran Şerit Sıralaması & %100 Yerleşik Ayarlar**: **Ayarlar → Görünüm** menüsünden ana ekran satırlarını `▲ Yukarı / ▼ Aşağı` taşıyabilir, istemediklerinizi gizleyebilir; Wi-Fi, Bluetooth eşleştirme, ses/ekran ve uygulama yönetimini cihazın klasik ayarlarına hiç çıkmadan yapabilirsiniz.
 
 ### Kurulum
-1. [**Releases**](../../releases) bölümünden güncel **`CodexTV.apk`** dosyasını indirin ve cihazınıza kurun (`adb install -r CodexTV.apk` veya USB / telefon gönderimi ile).
+1. Hazır imzalı APK dosyasını doğrudan indirin: [**CodexTV-v7.0.apk İndir (`189 KB`)**](releases/CodexTV-v7.0.apk) (veya [**Releases**](https://github.com/asametgezici-stack/codex-tv-os/releases)) — ardından cihazınıza kurun (`adb install -r CodexTV-v7.0.apk`, USB bellek veya yerleşik telefon yükleme ekranı üzerinden).
 2. Varsayılan ana ekran (Home) yapmak için:
    ```powershell
    adb shell cmd package set-home-activity com.custom.miboxlauncher/.MainActivity

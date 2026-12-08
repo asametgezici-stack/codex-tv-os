@@ -1,148 +1,150 @@
 <div align="center">
 
+[![Build APK](https://github.com/asametgezici-stack/codex-tv-os/actions/workflows/build.yml/badge.svg)](https://github.com/asametgezici-stack/codex-tv-os/actions/workflows/build.yml)
+[![Latest Release](https://img.shields.io/github/v/release/asametgezici-stack/codex-tv-os?include_prereleases&style=flat-square&color=e5222a)](https://github.com/asametgezici-stack/codex-tv-os/releases)
+[![APK Size](https://img.shields.io/badge/APK%20Size-~189%20KB-1f6feb?style=flat-square)](releases/CodexTV-v7.0.apk)
+[![Min Android](https://img.shields.io/badge/Android%20TV-7.0%2B%20(API%2024)-3ddc84?style=flat-square)](AndroidManifest.xml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f5a623?style=flat-square)](LICENSE)
+
 # CODEX TV OS
 
-**A lightweight (~189 KB), zero-dependency native Android TV OS & spatial launcher crafted for Xiaomi Mi Box S and Android TV hardware.**
+**An ultra-lightweight (`~189 KB`), zero-bloat spatial launcher for Xiaomi Mi Box & Android TV — built in pure Java 8 with no Gradle, no ads, and instant D-pad responsiveness.**
 
-*Zero ads • Pure dark-glass spatial UI • Self-contained Settings • Live TV (1080p/1440p) • Inline YouTube previews • Phone QR Remote & Photo Wallpaper Album • USB Media & APK Rail*
+**🇺🇸 English** · [🇹🇷 Türkçe](README.tr.md) · [📦 Download APK (v7.0)](releases/CodexTV-v7.0.apk) · [📝 Changelog](CHANGELOG.md) · [🤝 Contributing](CONTRIBUTING.md)
 
-[![Android Min SDK](https://img.shields.io/badge/Android-7.0%2B%20(API%2024--34)-34D399?style=flat-square)](AndroidManifest.xml)
-[![Language](https://img.shields.io/badge/Java-Pure%20Android%20SDK-E05A2B?style=flat-square)](src/com/custom/miboxlauncher/MainActivity.java)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+<br>
 
-[English](#-features) • [Türkçe Kılavuz](#-türkçe-kullanım-kılavuzu) • [Download & Install](#-download--install) • [Build from Source](#-build-from-source)
+![CODEX TV OS Live Demo](docs/screenshots/demo.gif)
 
 </div>
+
+---
+
+## Why CODEX TV vs Stock Google TV?
+
+| Feature | Stock Google TV / Android TV | CODEX TV OS (`v7.0`) |
+| :--- | :---: | :---: |
+| **APK Footprint** | 40+ MB + heavy background services | **~189 KB** (Zero Gradle, zero third-party deps) |
+| **Home Screen Ads & Promos** | Sponsored banners & recommendation bloat | **Zero Ads**, Zero Telemetry, 100% Local |
+| **Cold Boot & Memory Usage** | Sluggish on 2 GB RAM TV boxes | **Pure Java Views**, crisp 60 fps D-pad focus |
+| **Live TV (IPTV / HLS)** | Requires external apps | **Built-in HLS Player + 187 Channels + Quality Picker** |
+| **YouTube Trending Previews** | Static thumbnails only | **Full-HD Cards + 2s Dwell Inline Video & Audio** |
+| **Phone Keyboard & File Push** | Separate companion app needed | **Built-in Web Remote (`:8787`) + QR Wallpaper/APK Upload** |
+| **USB Drive Movies & APKs** | Separate file explorer required | **Native Home Shelf for USB Videos, Images & APKs** |
+| **Custom Layout & Language** | Rigid rows & locked widgets | **Reorderable Shelves, Custom Greeting, Live TR / EN Switch** |
+
+---
+
+## Core Capabilities
+
+### 1. Spatial Minimal Home Architecture (`v7.0`)
+- Dynamic **Hero Stage** that shifts ambient matte lighting to match the focused app or platform brand palette alongside live clock, date, and Open-Meteo weather.
+- Reorder (`Move Up` / `Move Down`) or toggle home shelves (`Favorites`, `YouTube Trending`, `USB Media`, `My Platforms`) via `HomeLayoutStore`.
+- Persistent personal greeting (`Hello [Name]` / `Merhaba [İsim]`) and phone-uploaded custom background photo album (`WallpaperAlbumStore`).
+
+### 2. YouTube Trending — Full-HD & 2s Inline Live Preview
+- Fetches regional trending feeds with sharp `maxresdefault` / `hq720` thumbnails (`YouTubeTrendingFetcher`).
+- **2-Second Dwell Playback**: Pausing D-pad focus on a video card plays an unmuted preview right inside the card (`YouTubeInlinePreviewHost`), while pressing **OK** hands off cleanly to your installed YouTube client (SmartTube or official YouTube).
+
+### 3. Integrated CODEX Live TV Cinema Hub (`TvPlayerActivity`)
+- Built-in fullscreen HLS/IPTV TV hub (`LiveTvRepository`) with category filtering, slide-out D-pad channel switcher, last-watched highlight, and adaptive or manual resolution lock (`1440p`, `1080p`, `720p` via `HlsQualityResolver`).
+
+### 4. USB Storage Strip & Local Web Remote (`:8787`)
+- Automatically scans attached USB drives and external storage for playable **movies, photos, and sideloadable `.apk` files** (`UsbMediaScanner`).
+- Scan the on-screen offline QR code (`QrCodeGenerator`) from any phone browser on the same Wi-Fi to type on the TV, send D-pad commands, upload custom wallpapers, or push APK installers via `CodexRemoteService`.
 
 ---
 
 ## Screenshots
 
-| Spatial Cinema Home (`v7.0`) | YouTube Trending + 2s Inline Audio Preview |
-| :---: | :---: |
-| ![CODEX TV Home](docs/screenshots/home-spatial.png) | ![YouTube Inline Preview](docs/screenshots/youtube-live-preview.png) |
+<table>
+  <tr>
+    <td width="50%"><b>Spatial Minimal Home Screen</b><br><img src="docs/screenshots/home-spatial.png" alt="Spatial Home Screen"/></td>
+    <td width="50%"><b>YouTube 2s Inline Live Video & Audio Preview</b><br><img src="docs/screenshots/youtube-live-preview.png" alt="YouTube Inline Preview"/></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>CODEX Live TV Cinema Hub</b><br><img src="docs/screenshots/live-tv-hub.png" alt="Live TV Hub"/></td>
+    <td width="50%"><b>Customizable Slot Picker & Spatial Boot Intro</b><br><img src="docs/screenshots/slot-picker.png" alt="Slot Picker"/></td>
+  </tr>
+</table>
 
-| Localized Live TV Hub (`1440p / 1080p`) | Customizable Slot Picker | 7s Boot Splash (`MIBOX4` / Android TV) |
-| :---: | :---: | :---: |
-| ![Live TV Hub](docs/screenshots/live-tv-hub.png) | ![Slot Picker](docs/screenshots/slot-picker.png) | ![Boot Splash](docs/screenshots/boot-splash.png) |
-
----
-
-## Features
-
-- **Atelier Spatial Home UI (`MainActivity.java`, `ThemePreset.java`, `SpotlightCardView.java`)**:
-  - Clean matte obsidian dark-glass cards with luminous rim focus (`2dp`), zero bloated Android TV banner ads, 5 studio color palettes (`Mat Grafit`, `Sıcak Ceviz`, `Leica Mono`, `Koyu Arduvaz`, `Sinema Tonu`), and configurable vertical rail order.
-  - Personal greeting badge (`Merhaba [Name]`) configurable in Settings or from your phone browser.
-- **YouTube Trending Rail + 2-Second Inline Video & Audio Preview (`YouTubeTrendingFetcher.java`, `YouTubeInlinePreviewHost.java`)**:
-  - Fetches region-aware official YouTube Atom RSS feeds with Full-HD (`maxresdefault` / `hq720`) cover decoding.
-  - Dwelling on a trending video card for **2 seconds** starts an inline muted pre-buffered HTML5 video player inside that card window and unmutes audio automatically; pressing **OK / Enter** opens the video full-screen in the YouTube TV app.
-- **CODEX Live TV Hub & Quality Switcher (`LiveTvRepository.java`, `TvPlayerActivity.java`, `HlsQualityResolver.java`)**:
-  - Region-matched live broadcast channels (auto-selected from active language/country: TR, AZ, DE, UK, US, FR, IT, ES, NL, etc.) with HLS variant quality lock & live manual switching (**1440p / 1080p / Auto**).
-- **Custom Assignable Showcases (`HomeShowcaseStore.java`)**:
-  - Dedicated **Streaming Platforms** row (Netflix, Apple TV, HBO Max, Prime Video, PuhuTV, TOD, TV+, ...) and **Personal Custom Spaces** where empty slots or existing cards can be filled, swapped, reordered left/right, or removed using any installed TV or mobile app.
-- **Phone QR Remote, Touchpad, Wallpaper Album & APK Installer (`CodexRemoteService.java`, `RemoteWebAssets.java`, `WallpaperAlbumStore.java`)**:
-  - Built-in local Wi-Fi web server on port `8787` (accessible via QR code from any phone on the same LAN — no phone app required).
-  - Control D-pad, mouse touchpad, media/volume, keyboard typing, launch apps, set your personal greeting name, upload `.apk` files straight to Mi Box (`ApkContentProvider.java`), or upload custom **Photo Wallpapers / Slideshow Albums** overlaid beneath a configurable dark readability scrim (`AmbientBackgroundView.java`).
-- **USB Flash / External Drive Auto-Rail (`UsbMediaScanner.java`)**:
-  - Automatically appears on Home whenever a removable USB flash drive or external disk is mounted, listing playable movies/videos, audio, photos (long-press OK to import into Wallpaper Album), and sideloadable `.apk` files.
-- **100% Self-Contained Control Center (`CodexSettingsOverlay.java`)**:
-  - 6-tab native TV settings overlay (Appearance & Home Rail Order, Wi-Fi Scan & Connect, Audio & Display, Bluetooth Pair/Unpair, Installed Apps Manager, System & Storage Diagnostics) that never kicks you back into stock Android Settings.
-- **7-Second Architectural Boot Splash (`CodexBootSplashView.java`, `CodexBootReceiver.java`)**:
-  - Cold-start animated hardware boot splash (`MIBOX4` / Android model readout) with instant skip via `OK` / `Back`.
-- **7 Languages (`CodexI18n.java`)**:
-  - Automatic or manual switching across Turkish, English, German, French, Spanish, Russian, and Azerbaijani.
+<details>
+<summary>View CODEX Boot Splash screenshot</summary>
+<br>
+<img src="docs/screenshots/boot-splash.png" alt="CODEX Boot Splash" width="75%"/>
+</details>
 
 ---
 
-## Download & Install
+## Quick Installation
 
-### Option 1: Install Ready-Made APK (Recommended)
-1. **Direct Download:** [**Download CodexTV-v7.0.apk (`189 KB`)**](releases/CodexTV-v7.0.apk) (or via [**GitHub Releases**](https://github.com/asametgezici-stack/codex-tv-os/releases))
-2. Transfer & install on your Android TV / Mi Box via ADB, USB flash drive, or any file manager:
+### Option 1 — Install Directly on Your TV (No PC Required)
 
-```powershell
-# Connect over Wi-Fi ADB (replace with your TV's IP address from TV Settings -> About -> Status)
-adb connect <TV_IP>:5555
+1. Install **Downloader (by AFTVnews)** or any Android TV file manager from Google Play Store.
+2. Enter this direct download URL inside Downloader:
+   ```text
+   https://github.com/asametgezici-stack/codex-tv-os/raw/main/releases/CodexTV-v7.0.apk
+   ```
+3. Alternatively, download `CodexTV-v7.0.apk` from [Releases](https://github.com/asametgezici-stack/codex-tv-os/releases) onto a **USB drive**, install it from the TV file manager, allow *Install unknown apps*, and press **Home** to select **CODEX TV**.
 
-# Install APK
-adb install -r CodexTV-v7.0.apk
+### Option 2 — Install & Set Default Launcher via ADB
 
-# Grant storage & accessibility helper permissions (optional, enables USB media scanning & remote touchpad/typing)
-adb shell pm grant com.custom.miboxlauncher android.permission.READ_EXTERNAL_STORAGE
-adb shell pm grant com.custom.miboxlauncher android.permission.WRITE_EXTERNAL_STORAGE
+```bash
+adb connect <TV_IP_ADDRESS>:5555
+adb install -r releases/CodexTV-v7.0.apk
 
-# Set CODEX TV as the persistent default Home launcher
+# (Optional) Set CODEX TV as the default Home launcher:
 adb shell cmd package set-home-activity com.custom.miboxlauncher/.MainActivity
 ```
 
-> **Restore stock Google/Android TV launcher anytime:**
-> ```powershell
-> adb shell cmd package set-home-activity com.google.android.tvlauncher/.MainActivity
-> ```
+---
+
+## Privacy & Permissions Transparency
+
+CODEX TV OS has **no analytics SDKs, no ads, and no telemetry**. Every permission requested in [`AndroidManifest.xml`](AndroidManifest.xml) maps directly to a local TV capability:
+
+| Permission | Purpose |
+| :--- | :--- |
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Regional YouTube Trending feed, HLS Live TV streaming, Open-Meteo weather, and local LAN (`:8787`) Web Remote server. |
+| `CHANGE_WIFI_STATE`, `ACCESS_FINE_LOCATION` | Built-in Wi-Fi scanner & network selector inside CODEX Settings (Android API requirement for Wi-Fi scan results). |
+| `BLUETOOTH`, `BLUETOOTH_ADMIN` | Fast Bluetooth headphone / speaker / remote pairing and battery indicator in the Settings & top bar. |
+| `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` | Scanning attached USB drives for videos, photos, and `.apk` files + storing phone-uploaded custom wallpapers. |
+| `REQUEST_INSTALL_PACKAGES`, `REQUEST_DELETE_PACKAGES` | Installing `.apk` packages from USB/Phone upload or uninstalling apps with user confirmation. |
+| `QUERY_ALL_PACKAGES` | Listing all installed Android TV & sideloaded apps cleanly in the App Drawer and Favorites shelves. |
+| `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE` | Restoring the custom launcher on cold boot (`CodexBootReceiver`) and keeping the local Web Remote (`CodexRemoteService`) reachable. |
+
+---
+
+## Architecture (Zero-Gradle Pure Java 8)
+
+Built directly against Android SDK Platform 34 (`minSdkVersion 24`) across **30 lean Java classes** with zero external JARs or Gradle overhead:
+
+| Component | Key Classes | Role |
+| :--- | :--- | :--- |
+| **Home & Spatial UI** | `MainActivity`, `AmbientBackgroundView`, `SpotlightCardView`, `AppCardView` | Dynamic ambient hero UI, greeting, weather, and customizable spatial shelves. |
+| **Inline Video & Live TV** | `YouTubeInlinePreviewHost`, `YouTubeTrendingFetcher`, `TvPlayerActivity`, `LiveTvRepository`, `HlsQualityResolver` | Full-HD YouTube preview engine & fullscreen HLS Live TV hub. |
+| **Settings & Localization** | `CodexSettingsOverlay`, `ThemePreset`, `CodexI18n`, `HomeLayoutStore`, `WallpaperAlbumStore` | Live EN/TR localization, themes, shelf reordering, personal greeting, and wallpaper album. |
+| **USB & Local Remote** | `UsbMediaScanner`, `CodexRemoteService`, `RemoteWebAssets`, `QrCodeGenerator`, `CodexRemoteAccessibilityService` | Auto-scanning USB storage and serving a zero-dependency phone web remote on `:8787`. |
 
 ---
 
 ## Build from Source
 
-No Gradle or heavy Android Studio project wrapper required — compiles cleanly in ~5 seconds using standard Android SDK build tools (`javac`, `aapt2`, `d8`, `zipalign`, `apksigner`):
+Compile cleanly in ~5 seconds using only **JDK 17+** (targeting `--release 8`) and standard **Android SDK Build-Tools**:
 
-### Prerequisites
-- Windows PowerShell + **Android SDK** (`ANDROID_HOME` or `%LOCALAPPDATA%\Android\Sdk` with `platforms/android-34+` and `build-tools/34+`)
-- **JDK 8+** (Android Studio JBR or `JAVA_HOME`)
-
-### Commands
 ```powershell
-git clone https://github.com/asametgezici-stack/codex-tv-os.git
-cd codex-tv-os
+# Windows (PowerShell): compile & install to connected ADB device
+.\build.ps1
 
-# Build signed APK only -> outputs to build\CodexTV.apk
+# Compile APK only -> build/CodexTV.apk
 .\build.ps1 -NoInstall
-
-# Build and install directly to a connected ADB Android TV device
-.\build.ps1 -Device <TV_IP>:5555
 ```
 
----
-
-## Architecture
-
-Everything is implemented cleanly in **30 pure Java classes** (~189 KB APK) without third-party runtime dependencies:
-
-| Component | Responsibility |
-| :--- | :--- |
-| [MainActivity.java](src/com/custom/miboxlauncher/MainActivity.java) | Spatial Home shelves, focus-trapped overlays, YouTube/USB/Platform/LiveTV rails |
-| [CodexSettingsOverlay.java](src/com/custom/miboxlauncher/CodexSettingsOverlay.java) | 6-tab self-contained system control center + rail up/down reorder UI |
-| [YouTubeTrendingFetcher.java](src/com/custom/miboxlauncher/YouTubeTrendingFetcher.java) & [YouTubeInlinePreviewHost.java](src/com/custom/miboxlauncher/YouTubeInlinePreviewHost.java) | Regional Atom RSS feeds, Full-HD `LruCache` thumbnails, cached 2s inline video preview |
-| [LiveTvRepository.java](src/com/custom/miboxlauncher/LiveTvRepository.java) & [TvPlayerActivity.java](src/com/custom/miboxlauncher/TvPlayerActivity.java) | Localized live channel directory + HLS quality resolver & player |
-| [CodexRemoteService.java](src/com/custom/miboxlauncher/CodexRemoteService.java) & [RemoteWebAssets.java](src/com/custom/miboxlauncher/RemoteWebAssets.java) | Embedded port `8787` phone remote, touchpad, APK uploader & wallpaper album API |
-| [WallpaperAlbumStore.java](src/com/custom/miboxlauncher/WallpaperAlbumStore.java) & [AmbientBackgroundView.java](src/com/custom/miboxlauncher/AmbientBackgroundView.java) | Custom photo wallpapers, crossfade slideshow & dark cinema scrim |
-| [UsbMediaScanner.java](src/com/custom/miboxlauncher/UsbMediaScanner.java) & [ApkContentProvider.java](src/com/custom/miboxlauncher/ApkContentProvider.java) | Hot-plug USB drive scanner (video/audio/photo/APK) + Android 9+ URI provider |
-| [HomeLayoutStore.java](src/com/custom/miboxlauncher/HomeLayoutStore.java) & [HomeShowcaseStore.java](src/com/custom/miboxlauncher/HomeShowcaseStore.java) | Persisted Home rail order, greeting profile & customizable app slots |
+For automated Linux builds (`aapt2`, `javac`, `d8`, `zipalign`, `apksigner`) and tag-triggered releases, see [`.github/workflows/build.yml`](.github/workflows/build.yml).
 
 ---
 
-## Türkçe Kullanım Kılavuzu
+## Contributing & License
 
-**CODEX TV OS**, Xiaomi Mi Box S ve Android TV cihazlar için reklamdan tamamen arındırılmış, hafif (~189 KB), sıfırdan tasarlanmış özgün bir TV arayüzü ve kontrol merkezidir.
-
-### Öne Çıkanlar
-- **Sade Karanlık Cam Tasarım (`v7.0`)**: Göz yormayan karanlık cam kartlar, odaklandığınız öğeyi öne çıkaran ince çerçeve vurgusu, 5 farklı renk teması ve açılışta kişisel karşılama (`Merhaba [İsim]`).
-- **YouTube Trendler + 2 Saniyede Sesli Kart Ön İzleme**: Bölgenize uygun gerçek trend videoları Full HD kapaklarla listeler. Bir kartın üzerinde 2 saniye durduğunuzda videoyu sesli olarak aynı pencere içinde ön izler; `OK` tuşuna bastığınızda YouTube TV uygulamasında tam ekran açar.
-- **CODEX Live TV (1440p / 1080p Kalite Kilidi)**: Seçili dil/bölgeye göre (TR, AZ, DE, UK, US, FR vb.) yerel kanalları doğrudan ana ekrana ve tam ekran TV merkezine taşır.
-- **Özelleştirilebilir Platform & Kişisel Alanlar**: Yayın Platformları (Netflix, Apple TV, HBO Max, Prime Video, PuhuTV, TOD, TV+) ve Kişisel Kutular bölümündeki slotlara **Uzun OK / Menü** veya **`+ Kutu Ekle`** üzerinden cihazınızdaki herhangi bir uygulamayı yerleştirebilir, sağa-sola taşıyabilirsiniz.
-- **USB Medya & APK Algılama**: Mi Box'a USB bellek veya harici disk taktığınız anda ana ekranda otomatik olarak **USB Medya & Dosyalar** şeridi belirir; filmleri açabilir, `.apk` kurabilir veya USB'deki bir fotoğrafa Uzun OK basarak arka plan albümüne ekleyebilirsiniz.
-- **Telefon Kumandası (QR) & Fotoğraf Duvar Kağıdı Albümü**: Üst menüden **Kumanda**'yı açıp telefon kamerasıyla karekodu okutun; aynı Wi-Fi üzerinden uygulama kurmadan dokunmatik fare, klavye, doğrudan `.apk` gönderme ve telefon galerinizden TV arka planı / slayt fotoğraf albümü yükleme özelliklerini kullanın.
-- **Ana Ekran Şerit Sıralaması & %100 Yerleşik Ayarlar**: **Ayarlar → Görünüm** menüsünden ana ekran satırlarını `▲ Yukarı / ▼ Aşağı` taşıyabilir, istemediklerinizi gizleyebilir; Wi-Fi, Bluetooth eşleştirme, ses/ekran ve uygulama yönetimini cihazın klasik ayarlarına hiç çıkmadan yapabilirsiniz.
-
-### Kurulum
-1. Hazır imzalı APK dosyasını doğrudan indirin: [**CodexTV-v7.0.apk İndir (`189 KB`)**](releases/CodexTV-v7.0.apk) (veya [**Releases**](https://github.com/asametgezici-stack/codex-tv-os/releases)) — ardından cihazınıza kurun (`adb install -r CodexTV-v7.0.apk`, USB bellek veya yerleşik telefon yükleme ekranı üzerinden).
-2. Varsayılan ana ekran (Home) yapmak için:
-   ```powershell
-   adb shell cmd package set-home-activity com.custom.miboxlauncher/.MainActivity
-   ```
-
----
-
-<div align="center">
-<sub>Crafted with zero third-party telemetry or ads • Released under the <a href="LICENSE">MIT License</a></sub>
-</div>
+Pull requests, hardware compatibility reports, and feature ideas are welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a PR.
+Released under the [MIT License](LICENSE).

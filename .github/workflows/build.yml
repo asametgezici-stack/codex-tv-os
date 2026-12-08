@@ -1,0 +1,117 @@
+name: Build & Release CODEX TV APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build APK (Zero-Gradle)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK Platform 34 & Build-Tools
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          if [ ! -f "$SDK_DIR/platforms/android-34/android.jar" ]; then
+            "$SDKMANAGER" "platforms;android-34"
+          fi
+          if [ -z "$(ls -A "$SDK_DIR/build-tools" 2>/dev/null)" ]; then
+            "$SDKMANAGER" "build-tools;35.0.0"
+          fi
+
+      - name: Compile & Sign CodexTV.apk
+        run: |
+          set -euo pipefail
+          SDK_DIR="$ANDROID_HOME"
+          ANDROID_JAR="$SDK_DIR/platforms/android-34/android.jar"
+          BUILD_TOOLS="$(find "$SDK_DIR/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)"
+          echo "Using build-tools: $BUILD_TOOLS"
+
+          rm -rf build
+          mkdir -p build/res_flat build/gen build/obj build/dex
+
+          echo "[1/6] Compiling resources..."
+          "$BUILD_TOOLS/aapt2" compile --dir res -o build/res_flat/resources.zip
+
+          echo "[2/6] Linking resources & manifest..."
+          "$BUILD_TOOLS/aapt2" link \
+            -I "$ANDROID_JAR" \
+            --manifest AndroidManifest.xml \
+            --java build/gen \
+            -o build/app-unaligned.apk \
+            build/res_flat/resources.zip
+
+          echo "[3/6] Compiling Java sources (Java 8 target)..."
+          find src build/gen -name '*.java' > build/sources.txt
+          javac --release 8 -encoding UTF-8 -classpath "$ANDROID_JAR" -d build/obj @build/sources.txt
+
+          echo "[4/6] Dexing bytecode with D8 (min-api 24)..."
+          jar cf build/all_classes.jar -C build/obj .
+          "$BUILD_TOOLS/d8" --min-api 24 --lib "$ANDROID_JAR" --output build/dex build/all_classes.jar
+
+          echo "[5/6] Packaging & zipaligning APK..."
+          jar uf build/app-unaligned.apk -C build/dex classes.dex
+          "$BUILD_TOOLS/zipalign" -f -p 4 build/app-unaligned.apk build/app-aligned.apk
+
+          echo "[6/6] Signing APK..."
+          keytool -genkeypair -v \
+            -keystore build/ci-debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=CODEX TV CI,O=CODEX TV,C=TR" > /dev/null 2>&1
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build/ci-debug.keystore \
+            --ks-key-alias androiddebugkey \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --out build/CodexTV.apk \
+            build/app-aligned.apk
+
+          ls -lh build/CodexTV.apk
+
+      - name: Verify APK manifest & size
+        run: |
+          SDK_DIR="$ANDROID_HOME"
+          BUILD_TOOLS="$(find "$SDK_DIR/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)"
+          "$BUILD_TOOLS/aapt2" dump badging build/CodexTV.apk | head -n 5
+          "$BUILD_TOOLS/apksigner" verify build/CodexTV.apk
+
+      - name: Upload CodexTV.apk workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CodexTV-apk
+          path: build/CodexTV.apk
+          retention-days: 30
+
+      - name: Attach APK to GitHub Release on tag push
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/CodexTV.apk
+          generate_release_notes: true

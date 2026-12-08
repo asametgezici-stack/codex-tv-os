@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/splash_window_bg</item>
+        <item name="android:colorBackground">@color/bg_base</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowOverscan">true</item>
+    </style>
+
+    <color name="bg_base">#0E0F11</color>
+</resources>
